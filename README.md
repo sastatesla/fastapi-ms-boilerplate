@@ -26,19 +26,6 @@ flowchart LR
     gRPCClient["system/grpc/client.py (gRPC Client)"] -. implements .-> Core
 ```
 
-### Node.js / TypeScript Mental Model
-| Python Module | Node.js / TypeScript Equivalent | Responsibility |
-| :--- | :--- | :--- |
-| `src/app/core/interfaces.py` | TypeScript `interface`s | `Protocol` contracts (`CacheProtocol`, `ItemRepoProtocol`, `EventPublisherProtocol`, `ExternalItemClientProtocol`) |
-| `src/app/core/container.py` | `container.ts` / NestJS Module | Wires concrete `system/` adapters into `services/` once at startup |
-| `src/app/data/models.py` | DB Entities / Domain Models | Immutable `Item` entity & `DomainEvent` dataclasses |
-| `src/app/data/schemas.py` | `zod` / `class-validator` DTOs | `CreateItemRequest`, `ItemResponse`, `ApiResponse[T]` |
-| `src/app/data/data_project.py` | Serializer / Mapper | Controls which DB/model fields are exposed to clients (strips `internal_notes`) |
-| `src/app/services/` | `services/*.service.ts` | Transport-agnostic business logic (zero FastAPI/gRPC/Redis imports) |
-| `src/app/utils/` | `utils/` | Stateless helpers (`generate_otp`, `generate_code("SKU")`, `paginate`, `ok`, `fail`) |
-| `src/app/api/` | `routes/` + `middleware/` | FastAPI HTTP routes (`/api/v1`), `Depends()` auth, security headers & global error handler |
-| `src/app/system/` | `adapters/` (`grpc/`, `redis/`, `broker/`) | External I/O: gRPC server/client, Redis cache/repo, Redis Streams consumer/producer |
-
 ### SOLID Principles Applied
 - **S (Single Responsibility):** `api/` handles HTTP, `system/grpc/` handles RPC, `services/` handles business rules, `system/redis/` handles Redis.
 - **O (Open/Closed):** Add `api/v2/` or swap Redis Streams for Kafka without modifying `services/` or `data/`.

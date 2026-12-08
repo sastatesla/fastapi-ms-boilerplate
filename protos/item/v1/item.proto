@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package item.v1;
+
+// ItemService exposes synchronous RPCs for microservice-to-microservice calls.
+service ItemService {
+  rpc CreateItem (CreateItemRequest) returns (CreateItemResponse);
+  rpc GetItem (GetItemRequest) returns (GetItemResponse);
+}
+
+message Item {
+  string id = 1;
+  string sku = 2;
+  string name = 3;
+  string description = 4;
+  int64 price_cents = 5;
+  string created_at = 6;
+}
+
+message CreateItemRequest {
+  string name = 1;
+  string description = 2;
+  int64 price_cents = 3;
+}
+
+message CreateItemResponse {
+  Item item = 1;
+}
+
+message GetItemRequest {
+  string id = 1;
+}
+
+message GetItemResponse {
+  Item item = 1;
+}
